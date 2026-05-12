@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="DjSnowLion.API/DjSnowLion.API.csproj" />
+    <Project Path="DjSnowLion.Core/DjSnowLion.Core.csproj" />
+    <Project Path="DjSnowLion.Infrastructure/DjSnowLion.Infrastructure.csproj" />
+  </Folder>
+</Solution>

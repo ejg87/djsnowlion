@@ -1,0 +1,157 @@
+@use 'variables' as *;
+
+// ─────────────────────────────────────────
+// Responsive Breakpoints
+// ─────────────────────────────────────────
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: $bp-sm) { @content; }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: $bp-md) { @content; }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: $bp-lg) { @content; }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: $bp-xl) { @content; }
+  }
+}
+
+// ─────────────────────────────────────────
+// Container
+// ─────────────────────────────────────────
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $container-padding;
+}
+
+// ─────────────────────────────────────────
+// Flexbox Helpers
+// ─────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// ─────────────────────────────────────────
+// Typography
+// ─────────────────────────────────────────
+@mixin heading-display {
+  font-family: $font-display;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+@mixin heading-section {
+  font-family: $font-display;
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  text-transform: uppercase;
+  color: $color-text-primary;
+}
+
+@mixin body-text {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+  color: $color-text-secondary;
+}
+
+// ─────────────────────────────────────────
+// Gold Accent Line
+// ─────────────────────────────────────────
+@mixin gold-underline {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -$space-2;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: $color-primary;
+  }
+}
+
+// ─────────────────────────────────────────
+// Card Base
+// ─────────────────────────────────────────
+@mixin card {
+  background: $color-bg-elevated;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  transition: border-color $transition-base, transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    border-color: $border-color-hover;
+    transform: translateY(-4px);
+    box-shadow: $shadow-gold;
+  }
+}
+
+// ─────────────────────────────────────────
+// Gradient Text
+// ─────────────────────────────────────────
+@mixin gradient-text {
+  background: linear-gradient(135deg, $color-primary, $color-primary-light);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// ─────────────────────────────────────────
+// Truncate Text
+// ─────────────────────────────────────────
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// ─────────────────────────────────────────
+// Overlay
+// ─────────────────────────────────────────
+@mixin overlay($opacity: 0.7) {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, $opacity);
+}
+
+// ─────────────────────────────────────────
+// Visually Hidden (Accessibility)
+// ─────────────────────────────────────────
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

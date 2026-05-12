@@ -1,0 +1,125 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+
+// ─────────────────────────────────────────
+// Google Fonts Import
+// ─────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+// ─────────────────────────────────────────
+// Heading Scale
+// ─────────────────────────────────────────
+h1 {
+  font-size: fluid(3rem, 7rem);
+  @include heading-display;
+}
+
+h2 {
+  font-size: fluid(2rem, 3.5rem);
+  @include heading-display;
+}
+
+h3 {
+  font-size: fluid(1.5rem, 2rem);
+  @include heading-display;
+}
+
+h4 {
+  font-size: $font-size-xl;
+  font-family: $font-display;
+  font-weight: $font-weight-bold;
+  text-transform: uppercase;
+}
+
+h5 {
+  font-size: $font-size-lg;
+  font-family: $font-body;
+  font-weight: $font-weight-bold;
+}
+
+h6 {
+  font-size: $font-size-base;
+  font-family: $font-body;
+  font-weight: $font-weight-bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $color-text-secondary;
+}
+
+// ─────────────────────────────────────────
+// Body Text Scale
+// ─────────────────────────────────────────
+.text-sm {
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+}
+
+.text-base {
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+}
+
+.text-lg {
+  font-size: $font-size-lg;
+  line-height: $line-height-normal;
+}
+
+.text-xl {
+  font-size: $font-size-xl;
+  line-height: $line-height-tight;
+}
+
+// ─────────────────────────────────────────
+// Utility Classes
+// ─────────────────────────────────────────
+.text-primary {
+  color: $color-text-primary;
+}
+
+.text-secondary {
+  color: $color-text-secondary;
+}
+
+.text-muted {
+  color: $color-text-muted;
+}
+
+.text-gold {
+  color: $color-primary;
+}
+
+.text-gradient {
+  @include gradient-text;
+}
+
+.text-uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.text-center {
+  text-align: center;
+}
+
+// ─────────────────────────────────────────
+// Label Style — used for section tags
+// ─────────────────────────────────────────
+.label {
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: $color-primary;
+}
+
+// ─────────────────────────────────────────
+// Lead Text — intro paragraphs
+// ─────────────────────────────────────────
+.lead {
+  font-size: $font-size-lg;
+  line-height: $line-height-loose;
+  color: $color-text-secondary;
+  max-width: 65ch;
+}

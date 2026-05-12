@@ -1,0 +1,118 @@
+@use '../abstracts/variables' as *;
+
+// ─────────────────────────────────────────
+// Modern CSS Reset
+// ─────────────────────────────────────────
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: $color-bg;
+  color: $color-text-primary;
+  font-family: $font-body;
+  line-height: $line-height-normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+// ─────────────────────────────────────────
+// Typography Reset
+// ─────────────────────────────────────────
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+p {
+  line-height: $line-height-normal;
+  color: $color-text-secondary;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary-light;
+  }
+}
+
+// ─────────────────────────────────────────
+// Media Reset
+// ─────────────────────────────────────────
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// ─────────────────────────────────────────
+// Form Reset
+// ─────────────────────────────────────────
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+// ─────────────────────────────────────────
+// List Reset
+// ─────────────────────────────────────────
+ul, ol {
+  list-style: none;
+}
+
+// ─────────────────────────────────────────
+// Selection
+// ─────────────────────────────────────────
+::selection {
+  background: color-mix(in srgb, $color-primary 30%, transparent);
+  color: $color-text-primary;
+}
+
+// ─────────────────────────────────────────
+// Scrollbar
+// ─────────────────────────────────────────
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-primary-dark;
+  border-radius: $radius-full;
+
+  &:hover {
+    background: $color-primary;
+  }
+}

@@ -1,0 +1,117 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ─────────────────────────────────────────
+// Base Button
+// ─────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-3 $space-8;
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: $radius-sm;
+  transition: all $transition-base;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ─────────────────────────────────────────
+// Primary — Gold filled
+// ─────────────────────────────────────────
+.btn-primary {
+  @extend .btn;
+  background: $color-primary;
+  color: $color-bg;
+  border: 2px solid $color-primary;
+
+  &:hover:not(:disabled) {
+    background: $color-primary-light;
+    border-color: $color-primary-light;
+    box-shadow: $shadow-gold;
+    transform: translateY(-2px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+// ─────────────────────────────────────────
+// Secondary — Outlined
+// ─────────────────────────────────────────
+.btn-secondary {
+  @extend .btn;
+  background: transparent;
+  color: $color-primary;
+  border: 2px solid $color-primary;
+
+  &:hover:not(:disabled) {
+    background: rgba($color-primary, 0.1);
+    box-shadow: $shadow-gold;
+    transform: translateY(-2px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+// ─────────────────────────────────────────
+// Ghost — Subtle
+// ─────────────────────────────────────────
+.btn-ghost {
+  @extend .btn;
+  background: transparent;
+  color: $color-text-secondary;
+  border: 2px solid $border-color;
+
+  &:hover:not(:disabled) {
+    color: $color-text-primary;
+    border-color: $color-text-secondary;
+    transform: translateY(-2px);
+  }
+}
+
+// ─────────────────────────────────────────
+// Icon Button
+// ─────────────────────────────────────────
+.btn-icon {
+  @include flex-center;
+  width: 44px;
+  height: 44px;
+  background: $color-bg-surface;
+  border: 1px solid $border-color;
+  border-radius: $radius-full;
+  color: $color-text-secondary;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+    border-color: $color-primary;
+    box-shadow: $shadow-gold;
+  }
+}
+
+// ─────────────────────────────────────────
+// Size Variants
+// ─────────────────────────────────────────
+.btn-sm {
+  padding: $space-2 $space-4;
+  font-size: 0.75rem;
+}
+
+.btn-lg {
+  padding: $space-4 $space-12;
+  font-size: $font-size-base;
+}

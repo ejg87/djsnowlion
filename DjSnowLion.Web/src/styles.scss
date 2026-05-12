@@ -1,0 +1,26 @@
+// ─────────────────────────────────────────
+// DJ Snow Lion — Main Stylesheet
+// 7-1 SASS Architecture
+// ─────────────────────────────────────────
+
+// Abstracts — no CSS output, just tools
+@use 'styles/abstracts/variables' as *;
+@use 'styles/abstracts/mixins' as *;
+@use 'styles/abstracts/functions' as *;
+
+// Base — global resets and typography
+@use 'styles/base/reset';
+@use 'styles/base/typography';
+
+// Layout — structural styles
+@use 'styles/layout/grid';
+@use 'styles/layout/header';
+@use 'styles/layout/footer';
+
+// Components — reusable UI pieces
+@use 'styles/components/buttons';
+@use 'styles/components/cards';
+@use 'styles/components/modal';
+
+// Themes
+@use 'styles/themes/dark';

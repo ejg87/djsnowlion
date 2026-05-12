@@ -1,0 +1,48 @@
+@use 'sass:math';
+@use 'sass:map';
+@use 'variables' as *;
+
+// ─────────────────────────────────────────
+// Rem Converter
+// ─────────────────────────────────────────
+@function rem($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}
+
+// ─────────────────────────────────────────
+// Clamp Fluid Typography
+// ─────────────────────────────────────────
+@function fluid($min, $max, $min-vw: 320px, $max-vw: 1280px) {
+  $slope: math.div($max - $min, $max-vw - $min-vw);
+  $intercept: $min - $slope * $min-vw;
+  @return clamp(#{$min}, #{$intercept} + #{$slope * 100}vw, #{$max});
+}
+
+// ─────────────────────────────────────────
+// Color with Opacity
+// ─────────────────────────────────────────
+@function color-alpha($color, $alpha) {
+  @return rgba($color, $alpha);
+}
+
+// ─────────────────────────────────────────
+// Z-Index Scale
+// ─────────────────────────────────────────
+$z-index: (
+  'below': -1,
+  'base': 0,
+  'above': 1,
+  'dropdown': 100,
+  'sticky': 200,
+  'overlay': 300,
+  'modal': 400,
+  'toast': 500
+);
+
+@function z($layer) {
+  @if map.has-key($z-index, $layer) {
+    @return map.get($z-index, $layer);
+  }
+  @warn 'Unknown z-index layer: #{$layer}';
+  @return 0;
+}

@@ -1,0 +1,19 @@
+@use '../abstracts/variables' as *;
+
+// ─────────────────────────────────────────
+// Dark Theme — Default
+// ─────────────────────────────────────────
+:root {
+  color-scheme: dark;
+
+  --color-bg: #{$color-bg};
+  --color-bg-elevated: #{$color-bg-elevated};
+  --color-bg-surface: #{$color-bg-surface};
+  --color-primary: #{$color-primary};
+  --color-primary-light: #{$color-primary-light};
+  --color-text-primary: #{$color-text-primary};
+  --color-text-secondary: #{$color-text-secondary};
+  --color-text-muted: #{$color-text-muted};
+  --border-color: #{$border-color};
+  --shadow-gold: #{$shadow-gold};
+}

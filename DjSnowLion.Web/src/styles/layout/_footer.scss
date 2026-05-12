@@ -1,0 +1,53 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ─────────────────────────────────────────
+// Footer
+// ─────────────────────────────────────────
+.footer {
+  background: $color-bg-elevated;
+  border-top: 1px solid $border-color;
+  padding-block: $space-12;
+  margin-top: $space-32;
+}
+
+.footer__inner {
+  @include container;
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $space-8;
+}
+
+.footer__brand {
+  font-family: $font-display;
+  font-size: $font-size-xl;
+  color: $color-text-primary;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  span {
+    color: $color-primary;
+  }
+}
+
+.footer__copy {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.footer__links {
+  display: flex;
+  gap: $space-6;
+}
+
+.footer__link {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+}

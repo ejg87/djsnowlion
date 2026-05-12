@@ -1,0 +1,116 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+@use '../abstracts/functions' as *;
+
+// ─────────────────────────────────────────
+// Header
+// ─────────────────────────────────────────
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: z('sticky');
+  padding-block: $space-4;
+  transition: background $transition-base, box-shadow $transition-base;
+
+  &.scrolled {
+    background: rgba($color-bg, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: $shadow-sm;
+    border-bottom: 1px solid $border-color;
+  }
+}
+
+.header__inner {
+  @include container;
+  @include flex-between;
+}
+
+// ─────────────────────────────────────────
+// Logo
+// ─────────────────────────────────────────
+.header__logo {
+  font-family: $font-display;
+  font-size: $font-size-2xl;
+  color: $color-text-primary;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  span {
+    color: $color-primary;
+  }
+}
+
+// ─────────────────────────────────────────
+// Navigation
+// ─────────────────────────────────────────
+.nav {
+  display: none;
+
+  @include respond-to('md') {
+    display: flex;
+    align-items: center;
+    gap: $space-8;
+  }
+}
+
+.nav__link {
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $color-text-secondary;
+  transition: color $transition-fast;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $color-primary;
+    transition: width $transition-base;
+  }
+
+  &:hover,
+  &.active {
+    color: $color-text-primary;
+
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+// ─────────────────────────────────────────
+// Mobile Menu Button
+// ─────────────────────────────────────────
+.nav__toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: $space-2;
+  cursor: pointer;
+
+  @include respond-to('md') {
+    display: none;
+  }
+
+  span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: $color-text-primary;
+    transition: transform $transition-base, opacity $transition-fast;
+  }
+
+  &.open {
+    span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    span:nth-child(2) { opacity: 0; }
+    span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+}

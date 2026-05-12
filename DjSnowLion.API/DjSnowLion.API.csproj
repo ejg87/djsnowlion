@@ -15,11 +15,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-    <Folder Include="Middleware\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\DjSnowLion.Core\DjSnowLion.Core.csproj" />
     <ProjectReference Include="..\DjSnowLion.Infrastructure\DjSnowLion.Infrastructure.csproj" />
   </ItemGroup>

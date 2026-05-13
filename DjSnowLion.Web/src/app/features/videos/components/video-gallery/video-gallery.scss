@@ -10,39 +10,6 @@
   @include gold-underline;
 }
 
-.gallery__filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-3;
-  margin-bottom: $space-8;
-}
-
-.gallery__filter-btn {
-  padding: $space-2 $space-6;
-  font-family: $font-body;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-medium;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: $color-text-secondary;
-  background: $color-bg-elevated;
-  border: 1px solid $border-color;
-  border-radius: $radius-full;
-  cursor: pointer;
-  transition: all $transition-fast;
-
-  &:hover {
-    color: $color-text-primary;
-    border-color: $color-text-secondary;
-  }
-
-  &.active {
-    color: $color-bg;
-    background: $color-primary;
-    border-color: $color-primary;
-  }
-}
-
 .gallery__loading {
   @include flex-center;
   flex-direction: column;
@@ -73,8 +40,52 @@
   text-align: center;
 }
 
-.gallery__empty {
-  @include flex-center;
-  padding: $space-16;
+.gallery__count {
+  margin-top: $space-6;
+  font-size: $font-size-sm;
   color: $color-text-muted;
+  text-align: center;
+}
+
+// ─────────────────────────────────────────
+// Pagination
+// ─────────────────────────────────────────
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-12;
+}
+
+.pagination__btn {
+  min-width: 40px;
+  height: 40px;
+  padding-inline: $space-3;
+  background: $color-bg-elevated;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  color: $color-text-secondary;
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+
+  &.active {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: $color-bg;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
 }

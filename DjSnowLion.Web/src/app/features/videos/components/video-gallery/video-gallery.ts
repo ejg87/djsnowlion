@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { VideoService } from '../../services/video.service';
 import { VideoCard } from '../video-card/video-card';
@@ -16,6 +16,8 @@ export class VideoGallery implements OnInit {
   readonly videoService = inject(VideoService);
   readonly selectedVideo = signal<Video | null>(null);
 
+  @ViewChild('gallerySection') gallerySection!: ElementRef;
+
   ngOnInit(): void {
     this.videoService.loadVideos();
   }
@@ -28,7 +30,29 @@ export class VideoGallery implements OnInit {
     this.selectedVideo.set(null);
   }
 
-  selectPlaylist(playlist: string): void {
-    this.videoService.selectPlaylist(playlist);
+  changePage(page: number): void {
+    this.videoService.goToPage(page);
+    setTimeout(() => {
+      this.gallerySection.nativeElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 50);
+  }
+
+  nextPage(): void {
+    this.changePage(this.videoService.currentPage() + 1);
+  }
+
+  prevPage(): void {
+    this.changePage(this.videoService.currentPage() - 1);
+  }
+
+  firstPage(): void {
+    this.changePage(1);
+  }
+
+  lastPage(): void {
+    this.changePage(this.videoService.totalPages());
   }
 }

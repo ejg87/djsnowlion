@@ -1,6 +1,6 @@
 <app-hero></app-hero>
 
-<section class="section">
+<section class="section" #gallerySection>
   <div class="container">
 
     <!-- Section Header -->
@@ -8,20 +8,6 @@
       <span class="label">Watch & Listen</span>
       <h2 class="gallery__title">Latest Mixes</h2>
     </div>
-
-    <!-- Playlist Filter -->
-    @if (videoService.playlists().length > 1) {
-      <div class="gallery__filters">
-        @for (playlist of videoService.playlists(); track playlist) {
-          <button
-            class="gallery__filter-btn"
-            [class.active]="videoService.selectedPlaylist() === playlist"
-            (click)="selectPlaylist(playlist)">
-            {{ playlist }}
-          </button>
-        }
-      </div>
-    }
 
     <!-- Loading State -->
     @if (videoService.isLoading()) {
@@ -44,26 +30,72 @@
     <!-- Video Grid -->
     @if (!videoService.isLoading() && !videoService.hasError()) {
       <div class="video-grid">
-        @for (video of videoService.filteredVideos(); track video.id) {
+        @for (video of videoService.paginatedVideos(); track video.id) {
           <app-video-card
             [video]="video"
             (videoSelected)="openVideo($event)">
           </app-video-card>
         }
       </div>
-    }
 
-    <!-- Empty State -->
-    @if (!videoService.isLoading() && videoService.filteredVideos().length === 0) {
-      <div class="gallery__empty">
-        <p>No videos found in this playlist.</p>
-      </div>
+      <!-- Pagination -->
+      @if (videoService.totalPages() > 1) {
+        <div class="pagination">
+
+          <button
+            class="pagination__btn"
+            [disabled]="videoService.currentPage() === 1"
+            (click)="firstPage()"
+            title="First page">
+            &laquo;
+          </button>
+
+          <button
+            class="pagination__btn"
+            [disabled]="videoService.currentPage() === 1"
+            (click)="prevPage()"
+            title="Previous page">
+            &larr;
+          </button>
+
+          @for (page of videoService.visiblePages(); track page) {
+            <button
+              class="pagination__btn"
+              [class.active]="videoService.currentPage() === page"
+              (click)="changePage(page)">
+              {{ page }}
+            </button>
+          }
+
+          <button
+            class="pagination__btn"
+            [disabled]="videoService.currentPage() === videoService.totalPages()"
+            (click)="nextPage()"
+            title="Next page">
+            &rarr;
+          </button>
+
+          <button
+            class="pagination__btn"
+            [disabled]="videoService.currentPage() === videoService.totalPages()"
+            (click)="lastPage()"
+            title="Last page">
+            &raquo;
+          </button>
+
+        </div>
+
+        <p class="gallery__count">
+          Showing {{ videoService.showingFrom() }}–{{ videoService.showingTo() }}
+          of {{ videoService.videos().length }} videos
+          &bull; Page {{ videoService.currentPage() }} of {{ videoService.totalPages() }}
+        </p>
+      }
     }
 
   </div>
 </section>
 
-<!-- Modal -->
 @if (selectedVideo()) {
   <app-video-modal
     [video]="selectedVideo()!"

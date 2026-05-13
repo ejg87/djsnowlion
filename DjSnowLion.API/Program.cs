@@ -5,11 +5,10 @@ using DjSnowLion.Infrastructure.Services;
 using Microsoft.Extensions.Caching.Memory;
 using Serilog;
 
+Console.WriteLine("Step 1: Starting...");
 var builder = WebApplication.CreateBuilder(args);
+Console.WriteLine("Step 2: Builder created...");
 
-// ─────────────────────────────────────────
-// Serilog — structured logging
-// ─────────────────────────────────────────
 builder.Host.UseSerilog((context, config) =>
 {
     config
@@ -18,30 +17,29 @@ builder.Host.UseSerilog((context, config) =>
         .WriteTo.Console();
 });
 
-// ─────────────────────────────────────────
-// Configuration — strongly typed & validated
-// ─────────────────────────────────────────
+Console.WriteLine("Step 3: Serilog configured...");
+
 builder.Services
     .AddOptions<YouTubeSettings>()
     .BindConfiguration(YouTubeSettings.SectionName)
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
+Console.WriteLine("Step 4: Options configured...");
+
 var youTubeSettings = builder.Configuration
     .GetSection(YouTubeSettings.SectionName)
     .Get<YouTubeSettings>() ?? throw new InvalidOperationException(
         "YouTube configuration section is missing from appsettings.json");
 
-// ─────────────────────────────────────────
-// Core services
-// ─────────────────────────────────────────
+Console.WriteLine($"Step 5: YouTube settings loaded. ApiKey length: {youTubeSettings.ApiKey.Length}");
+
 builder.Services.AddMemoryCache();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-// ─────────────────────────────────────────
-// Application services
-// ─────────────────────────────────────────
+Console.WriteLine("Step 6: Core services added...");
+
 builder.Services.AddSingleton<IYouTubeService>(sp => new YouTubeService(
     apiKey: youTubeSettings.ApiKey,
     channelId: youTubeSettings.ChannelId,
@@ -51,9 +49,8 @@ builder.Services.AddSingleton<IYouTubeService>(sp => new YouTubeService(
     logger: sp.GetRequiredService<ILogger<YouTubeService>>()
 ));
 
-// ─────────────────────────────────────────
-// CORS — allow Angular dev server
-// ─────────────────────────────────────────
+Console.WriteLine("Step 7: YouTube service registered...");
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("DjSnowLionPolicy", policy =>
@@ -68,11 +65,12 @@ builder.Services.AddCors(options =>
     });
 });
 
+Console.WriteLine("Step 8: CORS configured...");
+
 var app = builder.Build();
 
-// ─────────────────────────────────────────
-// Middleware pipeline — order matters
-// ─────────────────────────────────────────
+Console.WriteLine("Step 9: App built...");
+
 app.UseMiddleware<ExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())
@@ -84,5 +82,7 @@ app.UseHttpsRedirection();
 app.UseCors("DjSnowLionPolicy");
 app.UseAuthorization();
 app.MapControllers();
+
+Console.WriteLine("Step 10: Middleware pipeline configured. Starting app...");
 
 app.Run();

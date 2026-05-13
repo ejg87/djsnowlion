@@ -74,79 +74,77 @@ public class YouTubeService : IYouTubeService
     }
 
     public async Task<IReadOnlyList<string>> GetPlaylistsAsync(
-        CancellationToken cancellationToken = default)
+    CancellationToken cancellationToken = default)
     {
-        if (_cache.TryGetValue(PlaylistsCacheKey, out IReadOnlyList<string>? cached) && cached is not null)
-            return cached;
-
-        var youtubeService = BuildGoogleYouTubeService();
-
-        var request = youtubeService.Playlists.List("snippet");
-        request.ChannelId = _channelId;
-        request.MaxResults = 50;
-
-        var response = await _retryPolicy.ExecuteAsync(async () =>
-            await request.ExecuteAsync(cancellationToken));
-
-        var playlists = response.Items
-            .Select(p => p.Snippet.Title)
-            .ToList()
-            .AsReadOnly();
-
-        _cache.Set(PlaylistsCacheKey, playlists, TimeSpan.FromMinutes(_cacheExpirationMinutes));
-
-        return playlists;
+        var videos = await GetVideosAsync(cancellationToken);
+        var titles = videos.Select(v => v.PlaylistTitle).Distinct().ToList().AsReadOnly();
+        return titles;
     }
 
     private async Task<IReadOnlyList<Video>> FetchAllVideosFromYouTubeAsync(
-        CancellationToken cancellationToken)
+    CancellationToken cancellationToken)
     {
         var youtubeService = BuildGoogleYouTubeService();
         var allVideos = new List<Video>();
 
-        var playlistsRequest = youtubeService.Playlists.List("snippet");
-        playlistsRequest.ChannelId = _channelId;
-        playlistsRequest.MaxResults = 50;
+        // Step 1 — Get the channel's uploads playlist ID
+        var channelRequest = youtubeService.Channels.List("contentDetails");
+        channelRequest.Id = _channelId;
 
-        var playlistsResponse = await playlistsRequest.ExecuteAsync(cancellationToken);
+        var channelResponse = await channelRequest.ExecuteAsync(cancellationToken);
+        var uploadsPlaylistId = channelResponse.Items
+            .FirstOrDefault()
+            ?.ContentDetails
+            ?.RelatedPlaylists
+            ?.Uploads;
 
-        foreach (var playlist in playlistsResponse.Items)
+        if (string.IsNullOrEmpty(uploadsPlaylistId))
         {
-            var pageToken = string.Empty;
-
-            do
-            {
-                var itemsRequest = youtubeService.PlaylistItems.List("snippet,contentDetails");
-                itemsRequest.PlaylistId = playlist.Id;
-                itemsRequest.MaxResults = _maxResults;
-
-                if (!string.IsNullOrEmpty(pageToken))
-                    itemsRequest.PageToken = pageToken;
-
-                var itemsResponse = await itemsRequest.ExecuteAsync(cancellationToken);
-
-                var videos = itemsResponse.Items
-                    .Where(i => !string.IsNullOrEmpty(i.ContentDetails.VideoId))
-                    .Select(i => new Video
-                    {
-                        Id = i.ContentDetails.VideoId,
-                        Title = i.Snippet.Title,
-                        Description = i.Snippet.Description,
-                        ThumbnailUrl = i.Snippet.Thumbnails.Maxres?.Url
-                            ?? i.Snippet.Thumbnails.High?.Url
-                            ?? i.Snippet.Thumbnails.Medium?.Url
-                            ?? string.Empty,
-                        VideoUrl = $"https://www.youtube.com/watch?v={i.ContentDetails.VideoId}",
-                        PublishedAt = i.Snippet.PublishedAtDateTimeOffset?.UtcDateTime ?? DateTime.UtcNow,
-                        PlaylistId = playlist.Id,
-                        PlaylistTitle = playlist.Snippet.Title
-                    });
-
-                allVideos.AddRange(videos);
-                pageToken = itemsResponse.NextPageToken ?? string.Empty;
-
-            } while (!string.IsNullOrEmpty(pageToken));
+            _logger.LogWarning("No uploads playlist found for channel {ChannelId}", _channelId);
+            return allVideos.AsReadOnly();
         }
+
+        _logger.LogInformation("Found uploads playlist: {PlaylistId}", uploadsPlaylistId);
+
+        // Step 2 — Fetch ALL videos paginating through all results
+        var pageToken = string.Empty;
+
+        do
+        {
+            var itemsRequest = youtubeService.PlaylistItems.List("snippet,contentDetails");
+            itemsRequest.PlaylistId = uploadsPlaylistId;
+            itemsRequest.MaxResults = 50;
+
+            if (!string.IsNullOrEmpty(pageToken))
+                itemsRequest.PageToken = pageToken;
+
+            var itemsResponse = await itemsRequest.ExecuteAsync(cancellationToken);
+
+            var videos = itemsResponse.Items
+                .Where(i => !string.IsNullOrEmpty(i.ContentDetails.VideoId))
+                .Select(i => new Video
+                {
+                    Id = i.ContentDetails.VideoId,
+                    Title = i.Snippet.Title,
+                    Description = i.Snippet.Description,
+                    ThumbnailUrl = i.Snippet.Thumbnails.Maxres?.Url
+                        ?? i.Snippet.Thumbnails.High?.Url
+                        ?? i.Snippet.Thumbnails.Medium?.Url
+                        ?? string.Empty,
+                    VideoUrl = $"https://www.youtube.com/watch?v={i.ContentDetails.VideoId}",
+                    PublishedAt = i.Snippet.PublishedAtDateTimeOffset?.UtcDateTime ?? DateTime.UtcNow,
+                    PlaylistId = uploadsPlaylistId,
+                    PlaylistTitle = "All Videos"
+                });
+
+            allVideos.AddRange(videos);
+            pageToken = itemsResponse.NextPageToken ?? string.Empty;
+
+            _logger.LogInformation("Fetched {Count} videos so far...", allVideos.Count);
+
+        } while (!string.IsNullOrEmpty(pageToken));
+
+        _logger.LogInformation("Total videos fetched: {Count}", allVideos.Count);
 
         return allVideos.AsReadOnly();
     }

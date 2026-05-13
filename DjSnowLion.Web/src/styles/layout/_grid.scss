@@ -1,0 +1,85 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ─────────────────────────────────────────
+// Container
+// ─────────────────────────────────────────
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: 800px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+// ─────────────────────────────────────────
+// Section Spacing
+// ─────────────────────────────────────────
+.section {
+  padding-block: $space-24;
+
+  @include respond-to('lg') {
+    padding-block: $space-32;
+  }
+}
+
+.section-sm {
+  padding-block: $space-12;
+
+  @include respond-to('lg') {
+    padding-block: $space-16;
+  }
+}
+
+// ─────────────────────────────────────────
+// Video Grid
+// ─────────────────────────────────────────
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include respond-to('sm') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('lg') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include respond-to('xl') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// ─────────────────────────────────────────
+// Flex Utilities
+// ─────────────────────────────────────────
+.flex-center {
+  @include flex-center;
+}
+
+.flex-between {
+  @include flex-between;
+}
+
+.flex-column {
+  @include flex-column;
+}
+
+// ─────────────────────────────────────────
+// Spacing Utilities
+// ─────────────────────────────────────────
+.mt-auto { margin-top: auto; }
+.mb-auto { margin-bottom: auto; }
+.mx-auto { margin-inline: auto; }
+
+.gap-4 { gap: $space-4; }
+.gap-6 { gap: $space-6; }
+.gap-8 { gap: $space-8; }

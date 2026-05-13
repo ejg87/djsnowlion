@@ -1,0 +1,70 @@
+<section class="section">
+  <div class="container">
+
+    <!-- Section Header -->
+    <div class="gallery__header">
+      <span class="label">Watch & Listen</span>
+      <h2 class="gallery__title">Latest Mixes</h2>
+    </div>
+
+    <!-- Playlist Filter -->
+    @if (videoService.playlists().length > 1) {
+      <div class="gallery__filters">
+        @for (playlist of videoService.playlists(); track playlist) {
+          <button
+            class="gallery__filter-btn"
+            [class.active]="videoService.selectedPlaylist() === playlist"
+            (click)="selectPlaylist(playlist)">
+            {{ playlist }}
+          </button>
+        }
+      </div>
+    }
+
+    <!-- Loading State -->
+    @if (videoService.isLoading()) {
+      <div class="gallery__loading">
+        <div class="gallery__spinner"></div>
+        <p>Loading mixes...</p>
+      </div>
+    }
+
+    <!-- Error State -->
+    @if (videoService.hasError()) {
+      <div class="gallery__error">
+        <p>{{ videoService.error() }}</p>
+        <button class="btn-secondary" (click)="videoService.loadVideos()">
+          Try Again
+        </button>
+      </div>
+    }
+
+    <!-- Video Grid -->
+    @if (!videoService.isLoading() && !videoService.hasError()) {
+      <div class="video-grid">
+        @for (video of videoService.filteredVideos(); track video.id) {
+          <app-video-card
+            [video]="video"
+            (videoSelected)="openVideo($event)">
+          </app-video-card>
+        }
+      </div>
+    }
+
+    <!-- Empty State -->
+    @if (!videoService.isLoading() && videoService.filteredVideos().length === 0) {
+      <div class="gallery__empty">
+        <p>No videos found in this playlist.</p>
+      </div>
+    }
+
+  </div>
+</section>
+
+<!-- Modal -->
+@if (selectedVideo()) {
+  <app-video-modal
+    [video]="selectedVideo()!"
+    (closed)="closeVideo()">
+  </app-video-modal>
+}

@@ -1,0 +1,107 @@
+@use 'styles/abstracts/variables' as *;
+@use 'styles/abstracts/mixins' as *;
+
+.contact__header {
+  margin-bottom: $space-12;
+}
+
+.contact__title {
+  margin-top: $space-2;
+  margin-bottom: $space-4;
+  @include gold-underline;
+}
+
+// ─────────────────────────────────────────
+// Form
+// ─────────────────────────────────────────
+.contact__form {
+  @include flex-column;
+  gap: $space-6;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include respond-to('md') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form__group {
+  @include flex-column;
+  gap: $space-2;
+}
+
+.form__label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-text-secondary;
+}
+
+.form__input {
+  width: 100%;
+  padding: $space-3 $space-4;
+  background: $color-bg-elevated;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  font-family: $font-body;
+  font-size: $font-size-base;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &::placeholder {
+    color: $color-text-muted;
+  }
+
+  &:focus {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+    outline: none;
+  }
+}
+
+.form__select {
+  cursor: pointer;
+
+  option {
+    background: $color-bg-elevated;
+  }
+}
+
+.form__textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.contact__submit {
+  align-self: flex-start;
+}
+
+// ─────────────────────────────────────────
+// Success State
+// ─────────────────────────────────────────
+.contact__success {
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-24;
+  text-align: center;
+  background: $color-bg-elevated;
+  border: 1px solid $border-color;
+  border-radius: $radius-lg;
+}
+
+.contact__success-icon {
+  width: 64px;
+  height: 64px;
+  background: rgba($color-success, 0.1);
+  border: 2px solid $color-success;
+  border-radius: $radius-full;
+  @include flex-center;
+  font-size: $font-size-2xl;
+  color: $color-success;
+}

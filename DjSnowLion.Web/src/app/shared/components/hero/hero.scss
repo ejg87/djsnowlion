@@ -1,0 +1,144 @@
+@use 'styles/abstracts/variables' as *;
+@use 'styles/abstracts/mixins' as *;
+@use 'styles/abstracts/functions' as *;
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  @include flex-center;
+  overflow: hidden;
+}
+
+// ─────────────────────────────────────────
+// Background
+// ─────────────────────────────────────────
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: z('below');
+}
+
+.hero__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba($color-primary, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba($color-primary-dark, 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, $color-bg 0%, #050505 100%);
+}
+
+.hero__noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+// ─────────────────────────────────────────
+// Content
+// ─────────────────────────────────────────
+.hero__content {
+  position: relative;
+  z-index: z('base');
+  padding-top: $space-32;
+  padding-bottom: $space-16;
+}
+
+.hero__eyebrow {
+  margin-bottom: $space-6;
+  animation: fadeUp 0.8s ease both;
+}
+
+// ─────────────────────────────────────────
+// Title
+// ─────────────────────────────────────────
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  font-family: $font-display;
+  font-size: fluid(5rem, 14rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: $space-8;
+}
+
+.hero__title-line {
+  display: block;
+  animation: fadeUp 0.8s ease both;
+
+  &:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  &--gold {
+    @include gradient-text;
+  }
+}
+
+// ─────────────────────────────────────────
+// Subtitle
+// ─────────────────────────────────────────
+.hero__subtitle {
+  font-size: $font-size-lg;
+  color: $color-text-secondary;
+  max-width: 520px;
+  line-height: $line-height-loose;
+  margin-bottom: $space-12;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+
+// ─────────────────────────────────────────
+// Actions
+// ─────────────────────────────────────────
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-4;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+
+// ─────────────────────────────────────────
+// Scroll Indicator
+// ─────────────────────────────────────────
+.hero__scroll {
+  position: absolute;
+  bottom: $space-8;
+  left: 50%;
+  transform: translateX(-50%);
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-2;
+  color: $color-text-muted;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  animation: fadeUp 0.8s ease 0.6s both;
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, $color-primary, transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+// ─────────────────────────────────────────
+// Animations
+// ─────────────────────────────────────────
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}

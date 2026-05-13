@@ -1,0 +1,29 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)" role="dialog" aria-modal="true" [attr.aria-label]="video.title">
+
+  <div class="modal">
+
+    <div class="modal__header">
+      <h2 class="modal__title">{{ video.title }}</h2>
+      <button
+        class="modal__close"
+        (click)="close()"
+        aria-label="Close video">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal__body">
+      <iframe
+        [src]="embedUrl | safeUrl"
+        title="YouTube video player"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+  </div>
+
+</div>

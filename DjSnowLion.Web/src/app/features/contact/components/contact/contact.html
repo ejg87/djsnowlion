@@ -1,0 +1,104 @@
+<section class="section">
+  <div class="container-narrow">
+
+    <div class="contact__header">
+      <span class="label">Get In Touch</span>
+      <h2 class="contact__title">Book DJ Snow Lion</h2>
+      <p class="lead">
+        Ready to make your event unforgettable? Fill out the form below
+        and we'll get back to you within 24 hours.
+      </p>
+    </div>
+
+    @if (isSubmitted()) {
+      <div class="contact__success">
+        <div class="contact__success-icon">✓</div>
+        <h3>Message Sent!</h3>
+        <p>Thanks for reaching out. We'll be in touch within 24 hours.</p>
+        <button class="btn-secondary" (click)="reset()">Send Another</button>
+      </div>
+    } @else {
+      <form class="contact__form" (ngSubmit)="onSubmit()" #contactForm="ngForm">
+
+        <div class="form__row">
+          <div class="form__group">
+            <label class="form__label" for="name">Your Name *</label>
+            <input
+              class="form__input"
+              id="name"
+              type="text"
+              name="name"
+              [(ngModel)]="formData.name"
+              required
+              placeholder="John Smith"/>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="email">Email Address *</label>
+            <input
+              class="form__input"
+              id="email"
+              type="email"
+              name="email"
+              [(ngModel)]="formData.email"
+              required
+              placeholder="john@example.com"/>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="form__group">
+            <label class="form__label" for="eventType">Event Type *</label>
+            <select
+              class="form__input form__select"
+              id="eventType"
+              name="eventType"
+              [(ngModel)]="formData.eventType"
+              required>
+              <option value="" disabled>Select event type</option>
+              @for (type of eventTypes; track type) {
+                <option [value]="type">{{ type }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="eventDate">Event Date</label>
+            <input
+              class="form__input"
+              id="eventDate"
+              type="date"
+              name="eventDate"
+              [(ngModel)]="formData.eventDate"/>
+          </div>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="message">Tell Us About Your Event *</label>
+          <textarea
+            class="form__input form__textarea"
+            id="message"
+            name="message"
+            [(ngModel)]="formData.message"
+            required
+            placeholder="Venue, expected attendance, music preferences..."
+            rows="5">
+          </textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-primary btn-lg contact__submit"
+          [disabled]="contactForm.invalid || isSubmitting()">
+          @if (isSubmitting()) {
+            <span>Sending...</span>
+          } @else {
+            <span>Send Message</span>
+          }
+        </button>
+
+      </form>
+    }
+
+  </div>
+</section>

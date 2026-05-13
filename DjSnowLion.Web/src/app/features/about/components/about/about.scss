@@ -1,0 +1,93 @@
+@use 'styles/abstracts/variables' as *;
+@use 'styles/abstracts/mixins' as *;
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-16;
+  align-items: center;
+
+  @include respond-to('lg') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// ─────────────────────────────────────────
+// Content
+// ─────────────────────────────────────────
+.about__title {
+  margin-top: $space-2;
+  margin-bottom: $space-6;
+  @include gold-underline;
+}
+
+.about__bio {
+  margin-bottom: $space-6;
+}
+
+// ─────────────────────────────────────────
+// Stats
+// ─────────────────────────────────────────
+.about__stats {
+  display: flex;
+  gap: $space-8;
+  margin-block: $space-8;
+  flex-wrap: wrap;
+}
+
+.about__stat {
+  @include flex-column;
+  gap: $space-1;
+}
+
+.about__stat-number {
+  font-family: $font-display;
+  font-size: $font-size-3xl;
+  color: $color-primary;
+  line-height: 1;
+}
+
+.about__stat-label {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.about__actions {
+  margin-top: $space-8;
+}
+
+// ─────────────────────────────────────────
+// Visual
+// ─────────────────────────────────────────
+.about__visual {
+  @include flex-center;
+}
+
+.about__image-frame {
+  position: relative;
+  width: 360px;
+  height: 420px;
+}
+
+.about__image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: $color-bg-elevated;
+  border-radius: $radius-lg;
+  @include flex-center;
+  font-family: $font-display;
+  font-size: 6rem;
+  color: $color-primary;
+  letter-spacing: 0.1em;
+}
+
+.about__image-border {
+  position: absolute;
+  inset: -12px;
+  border: 2px solid $color-primary;
+  border-radius: $radius-lg;
+  opacity: 0.3;
+  z-index: z('below');
+}

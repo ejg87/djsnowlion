@@ -1,0 +1,18 @@
+<article class="video-card" (click)="onSelect()" role="button" [attr.aria-label]="'Play ' + video.title">
+  <div class="video-card__thumbnail">
+    <img
+      [src]="video.thumbnailUrl"
+      [alt]="video.title"
+      loading="lazy">
+    <div class="video-card__play">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </div>
+  </div>
+  <div class="video-card__body">
+    <p class="video-card__playlist">{{ video.playlistTitle }}</p>
+    <h3 class="video-card__title">{{ video.title }}</h3>
+    <p class="video-card__date">{{ video.publishedAt }}</p>
+  </div>
+</article>

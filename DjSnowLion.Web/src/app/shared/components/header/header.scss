@@ -1,0 +1,30 @@
+@use 'styles/abstracts/variables' as *;
+@use 'styles/abstracts/mixins' as *;
+@use 'styles/abstracts/functions' as *;
+
+.nav__mobile {
+  display: flex;
+  flex-direction: column;
+  background: rgba($color-bg, 0.98);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid $border-color;
+  padding: $space-4 $space-8;
+  gap: $space-4;
+}
+
+.nav__mobile-link {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $color-text-secondary;
+  padding-block: $space-3;
+  border-bottom: 1px solid $border-color;
+  transition: color $transition-fast;
+
+  &:hover,
+  &.active {
+    color: $color-primary;
+  }
+}

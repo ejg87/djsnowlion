@@ -1,0 +1,35 @@
+<header class="header" [class.scrolled]="isScrolled()">
+  <div class="header__inner">
+
+    <a routerLink="/" class="header__logo" (click)="closeMenu()">
+      DJ <span>Snow Lion</span>
+    </a>
+
+    <nav class="nav" role="navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav__link" (click)="closeMenu()">Mixes</a>
+      <a routerLink="/about" routerLinkActive="active" class="nav__link" (click)="closeMenu()">About</a>
+      <a routerLink="/contact" routerLinkActive="active" class="nav__link" (click)="closeMenu()">Booking</a>
+    </nav>
+
+    <button
+      class="nav__toggle"
+      [class.open]="isMenuOpen()"
+      (click)="toggleMenu()"
+      aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (isMenuOpen()) {
+    <div class="nav__mobile">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav__mobile-link" (click)="closeMenu()">Mixes</a>
+      <a routerLink="/about" routerLinkActive="active" class="nav__mobile-link" (click)="closeMenu()">About</a>
+      <a routerLink="/contact" routerLinkActive="active" class="nav__mobile-link" (click)="closeMenu()">Booking</a>
+    </div>
+  }
+
+</header>
